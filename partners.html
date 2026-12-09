@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partners · Digimon World: Digidestined</title>
+<meta name="description" content="Digimon World 1, rebuilt as a native PC game, with a guild, new partners and more. Bring your own disc.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Digimon World: Digidestined</a>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="features.html">Features</a><a href="partners.html" aria-current=page>Partners</a><a href="guild.html">Digi-Guild</a><a href="install.html">Install</a><a href="changes.html">Changes</a></nav>
+</header>
+<main id="main">
+
+<header class="page-head"><h1>Partners &amp; evolutions</h1>
+<p class="lead">Every Digimon you can raise, where it comes from and what it can become. Pick a partner to see its
+routes and evolution requirements. Digidestined mode adds new partners and routes; switch to Classic to see the
+PlayStation game's own tree.</p>
+<div class="controls">
+  <div class="seg" role="group" aria-label="Game mode">
+    <button type="button" data-mode="digidestined" aria-pressed="true">Digidestined</button>
+    <button type="button" data-mode="classic" aria-pressed="false">Classic</button>
+  </div>
+  <label class="search"><span>Search</span><input id="partner-search" type="search" placeholder="Name, type or element"></label>
+  <label class="check"><input id="only-new" type="checkbox"> Only new to the port</label>
+</div>
+</header>
+<div class="partners">
+  <div id="partner-grid" class="partner-grid" aria-live="polite"></div>
+  <aside id="partner-detail" class="panel detail" aria-live="polite"><p class="dim">Choose a partner.</p></aside>
+</div>
+<noscript><p>This page needs JavaScript to browse the partners.</p></noscript>
+
+</main>
+<footer class="foot">
+  <p>An unofficial fan project, not affiliated with or endorsed by Bandai Namco. Digimon is their trademark.
+  The game's files are not included: it runs from your own copy of the disc.</p>
+  <p class="dim">Built 2026-12-09 05:03 UTC from the project repository.</p>
+</footer>
+<script src="assets/site.js"></script>
+<script>DW.partners();</script>
+</body>
+</html>
