@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi-Guild · Digimon World: Digidestined</title>
+<meta name="description" content="Digimon World 1, rebuilt as a native PC game, with a guild, new partners and more. Bring your own disc.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Digimon World: Digidestined</a>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="features.html">Features</a><a href="partners.html">Partners</a><a href="guild.html" aria-current=page>Digi-Guild</a><a href="install.html">Install</a><a href="changes.html">Changes</a></nav>
+</header>
+<main id="main">
+
+<header class="page-head"><h1>Digi-Guild</h1>
+<p class="lead">Once Panjyamon joins, his quest board in File City C hands out hunting contracts by location,
+evolution stage, element and attribute, recruitment goals and four Ultimate bosses. Quest Points (QP) are never spent:
+they raise your guild rank and unlock Digi-Mastery skills.</p>
+</header>
+<section>
+  <h2>Contracts</h2>
+  <div class="controls">
+    <label class="search"><span>Search</span><input id="quest-search" type="search" placeholder="Name, zone, element…"></label>
+    <label class="select"><span>Category</span><select id="quest-category"><option value="">All</option></select></label>
+    <label class="select"><span>Time</span><select id="quest-time"><option value="">Any time</option></select></label>
+    <span id="quest-count" class="dim"></span>
+  </div>
+  <div class="table-wrap"><table class="data" id="quest-table">
+    <thead><tr><th>ID</th><th>Contract</th><th>Category</th><th>Target</th><th>Time</th><th class="num">Defeats</th><th class="num">QP</th></tr></thead>
+    <tbody></tbody></table></div>
+</section>
+<section>
+  <h2>Bosses</h2>
+  <div id="bosses" class="cards"></div>
+</section>
+<section>
+  <h2>Digi-Mastery</h2>
+  <p>Skills unlock by total QP and rise a tier with each guild rank.</p>
+  <div class="table-wrap"><table class="data" id="mastery-table">
+    <thead><tr><th>Skill</th><th class="num">Tier</th><th class="num">QP</th><th>Bonus</th><th>Notes</th></tr></thead>
+    <tbody></tbody></table></div>
+</section>
+<section>
+  <h2>Card drops</h2>
+  <p>With the Card drops option on, each enemy beaten in a won fight can drop its own Digimon card.</p>
+  <label class="check"><input id="cards-only" type="checkbox" checked> Only Digimon with a card</label>
+  <div class="table-wrap"><table class="data" id="card-table">
+    <thead><tr><th>Digimon</th><th>Card</th><th class="num">Wild spots</th><th>Where</th></tr></thead>
+    <tbody></tbody></table></div>
+</section>
+
+</main>
+<footer class="foot">
+  <p>An unofficial fan project, not affiliated with or endorsed by Bandai Namco. Digimon is their trademark.
+  The game's files are not included: it runs from your own copy of the disc.</p>
+  <p class="dim">Built 2026-12-12 06:00 UTC from the project repository.</p>
+</footer>
+<script src="assets/site.js"></script>
+<script>DW.guild();</script>
+</body>
+</html>
