@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes · Digimon World: Digidestined</title>
+<meta name="description" content="Digimon World 1, rebuilt as a native PC game, with a guild, new partners and more. Bring your own disc.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Digimon World: Digidestined</a>
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="features.html">Features</a><a href="partners.html">Partners</a><a href="guild.html">Digi-Guild</a><a href="install.html">Install</a><a href="changes.html" aria-current=page>Changes</a></nav>
+</header>
+<main id="main">
+
+<header class="page-head"><h1>Changes</h1>
+<p class="lead">Straight from the development log, newest first.</p>
+<label class="search"><span>Filter</span><input id="change-filter" type="search" placeholder="e.g. Otamamon, guild, Settings"></label>
+</header>
+<section class="day"><h2>Partners new to the port</h2>
+<div class="panel"><p class="dim">49 Digimon the PlayStation game never lets you raise, all in Digidestined
+mode. See their routes on the <a href="partners.html">Partners</a> page.</p><div class="stage-group"><h3>In-Training (1)</h3><div class="chips"><a class="chip" href="partners.html">DemiMeramon</a></div></div><div class="stage-group"><h3>Rookie (15)</h3><div class="chips"><a class="chip" href="partners.html">Aruraumon</a><a class="chip" href="partners.html">ClearAgumon</a><a class="chip" href="partners.html">Dokunemon</a><a class="chip" href="partners.html">Goburimon</a><a class="chip" href="partners.html">Gotsumon</a><a class="chip" href="partners.html">ModokiBetamon</a><a class="chip" href="partners.html">Muchomon</a><a class="chip" href="partners.html">Otamamon</a><a class="chip" href="partners.html">Psychemon</a><a class="chip" href="partners.html">Sharmamon</a><a class="chip" href="partners.html">SnowAgumon</a><a class="chip" href="partners.html">SnowGoburimon</a><a class="chip" href="partners.html">Tentomon</a><a class="chip" href="partners.html">ToyAgumon</a><a class="chip" href="partners.html">Tsukaimon</a></div></div><div class="stage-group"><h3>Champion (20)</h3><div class="chips"><a class="chip" href="partners.html">Akatorimon</a><a class="chip" href="partners.html">Darkrizamon</a><a class="chip" href="partners.html">Flarerizamon</a><a class="chip" href="partners.html">Fugamon</a><a class="chip" href="partners.html">Geremon</a><a class="chip" href="partners.html">Gururumon</a><a class="chip" href="partners.html">Hyogamon</a><a class="chip" href="partners.html">IceDevimon</a><a class="chip" href="partners.html">Icemon</a><a class="chip" href="partners.html">J-Mojyamon</a><a class="chip" href="partners.html">MoriShellmon</a><a class="chip" href="partners.html">MudFrigimon</a><a class="chip" href="partners.html">NiseDrimogemon</a><a class="chip" href="partners.html">Piddomon</a><a class="chip" href="partners.html">RedVegiemon</a><a class="chip" href="partners.html">Rockmon</a><a class="chip" href="partners.html">Saberdramon</a><a class="chip" href="partners.html">ShimaUnimon</a><a class="chip" href="partners.html">Soulmon</a><a class="chip" href="partners.html">Weedmon</a></div></div><div class="stage-group"><h3>Ultimate (13)</h3><div class="chips"><a class="chip" href="partners.html">BlueMeramon</a><a class="chip" href="partners.html">Gigadramon</a><a class="chip" href="partners.html">Master Tyrannomon</a><a class="chip" href="partners.html">MetalEtemon</a><a class="chip" href="partners.html">Meteormon</a><a class="chip" href="partners.html">Myotismon</a><a class="chip" href="partners.html">Panjyamon</a><a class="chip" href="partners.html">PlatinumSukamon</a><a class="chip" href="partners.html">Tekkamon</a><a class="chip" href="partners.html">Vermilimon</a><a class="chip" href="partners.html">WaruMonzaemon</a><a class="chip" href="partners.html">WaruSeadramon</a><a class="chip" href="partners.html">WereGarurumon*</a></div></div><p class="note">* WereGarurumon: Made by the installer from a Digimon World 2 disc; absent without one.</p></div></section>
+<div id="changes"><section class="day"><h2><time>2026-12-12</time></h2><ul class="log"><li><span class="sha">7cb05d1</span> <strong>Allocate evolution scratch buffer outside the native image</strong></li><li><span class="sha">912398f</span> <strong>Finalize reviewed Digimon finishers and Tyrannomon motion</strong></li></ul></section><section class="day"><h2><time>2026-12-10</time></h2><ul class="log"><li><span class="sha">8916536</span> <strong>Document the finisher review and keep its tools</strong><details><summary>Details</summary><p>HANDOVER-FINISHERS.md says which finishers passed and what changed in each,
+which are still to review (IceDevimon is next), the user&#x27;s rules, how the
+effects are changed, the fixes made on the way and what is not checked yet.
+DESIGN.md and AGENTS.md are brought up to date with it.</p><p>tools/finisher-review has the scripts used: a live or scripted fight as any
+partner, close-ups, mashed-button fights to find a freeze, the check of the
+installer&#x27;s generator and an effect script lister. They refuse to run in
+build/linux-02, where the user&#x27;s save is.</p></details></li><li><span class="sha">2289aae</span> <strong>Fix the background flashing red and magenta after evolving</strong><details><summary>Details</summary><p>The digivolution scene breaks the old form into shards in a 5,436-byte buffer
+and never checks its size. WereGarurumon&#x27;s model needs 5,568, so the rest
+overwrote the scene&#x27;s flash effects. A flash corrupted that way outlived the
+scene and drew huge see-through rectangles over the background from map to
+map. The scene now gets a buffer that any partner&#x27;s model fits.</p></details></li><li><span class="sha">8d370ea</span> <strong>Rework the new partners&#x27; finishers after review, and fix the pause</strong><details><summary>Details</summary><p>The user is looking at each new partner&#x27;s finisher in a live fight. This is
+every change up to Akatorimon; IceDevimon is next.</p><p>- New finishers: Tropical Beak (Muchomon, with a peck of his own), Aqua Tower
+  (ModokiBetamon), Toy Flame (ToyAgumon, ClearAgumon), Little Blizzard
+  (SnowAgumon) and Mind Fog (MoriShellmon).
+- Remade: Hyper Smell is a brown gas cloud, Mad Fire is Red Inferno, Evil
+  Hurricane is the Hurricane skill, Volcanic Fury throws the magma itself,
+  Rock Crusher is a wireframe quake, Mud Ball is solid mud.
+- Colours left over from the source techniques (smoke, embers, rings, hit
+  sparks) now match, and elements fit the attacks.
+- Techniques named Poison or Ivy poison, as do Hazard Breath and Hyper Smell.
+  Palmon&#x27;s Poison Ivy does so in Digidestined only.
+- Shockwave rings are no longer cut off in the wide view.
+- Pausing with Start left the window unresponsive, because the pause loop
+  showed no frames; a frame now passes each time round.
+- DW1_MAX_FOES=2 is a training fight for looking at techniques.</p><p>The Python tools and the installer&#x27;s generator make the same files. No
+installer is released with this.</p></details></li></ul></section><section class="day"><h2><time>2026-12-09</time></h2><ul class="log"><li><span class="sha">8e03304</span> <strong>Fix the demo beta installer workflow</strong><details><summary>Details</summary><p>Use a YAML block for the release-token notice and provide release notes for the corrected v0.5.1-beta.1 build.</p></details></li><li><span class="sha">c5de799</span> <strong>Prepare the 0.5.1 demo beta release</strong><details><summary>Details</summary><p>- The installer&#x27;s version is 0.5.1.0 (tools/make_installer.py).
+- A tag v&lt;version&gt; now builds the installer on GitHub and, when the
+  RELEASE_TOKEN secret is there, publishes it as a pre-release of the
+  public repository the site lists (Dr-Dark92/DW1-DigiDestined), with
+  docs/releases/&lt;tag&gt;.md as its notes. Without the secret it is built
+  and kept as the workflow&#x27;s artifact only.
+- The release notes for v0.5.1.</p></details></li><li><span class="sha">4a4ab90</span> <strong>Fix off-screen item menus, add Digi-Bank pages and own finishers</strong><details><summary>Details</summary><p>Fixes:
+- Shops&#x27; and Kunemon&#x27;s item lists were drawn off screen. The game&#x27;s own
+  66-entry RAISE_DATA and ITEM_TAKE_DISTANCE took the names at link time,
+  so the port&#x27;s writes for partners past species 65 ran over the item
+  menu positions, the card data, the random seed and Birdramon&#x27;s
+  transport targets. build.py now renames them at their definitions.
+- MOVE_NAMES had the same clash: names of techniques 122 and up were
+  written over the game&#x27;s item data, and two unnamed effects crashed the
+  game when logged. Renamed in item.c&#x27;s text header too.
+- The medal goal box stayed on screen after leaving the Player screen and
+  showed in Classic: now only on the Medals tab, Digidestined only.</p><p>Digi-Bank (the user&#x27;s):
+- A swap is instant: the stored Digimon replaces the partner in place,
+  without the evolution scene; the menu closes fully afterwards.
+- A stored Digimon&#x27;s page has four tabs (L1/R1): Status, Care, Points
+  (put its status points in, as on the Digimon screen) and Techniques
+  (equip learned ones its kind knows). Circle releases it, Yes/No with
+  No first.</p><p>Own finishers (the user&#x27;s), in place of the donors&#x27;:
+- Otamamon&#x27;s Lullaby Bubble: one cast, three Water Blits side by side,
+  one impact (two stand-ins beside him cast the side ones).
+- 21 more (techniques 142-162): recolours, 1.5x sizes and four combos
+  with a second effect at the impact (Hurricane Gale, Rock Crusher,
+  Frozen Claw, Volcanic Fury), from tools/own_finishers.py; Tekka Bomb
+  keeps Deadly Bomb&#x27;s target lock; Myotismon&#x27;s Crimson Lightning uses his
+  own Thunder Justice clip.
+- The installer makes all 87 disc-made files byte for byte as the Python
+  tools do. Docs updated (DESIGN.md, AGENTS.md, README).</p></details></li></ul></section><section class="day"><h2><time>2026-12-08</time></h2><ul class="log"><li><span class="sha">1b595dd</span> <strong>Add a project site built from the repository&#x27;s data</strong><details><summary>Details</summary><p>A static site for GitHub Pages, &quot;Digimon World: Digidestined&quot;, generated
+by site/build_site.py (Python standard library only) from files already
+in the repository, so it stays current as they change:
+- Features and known limits from README.md.
+- A partner browser (Digidestined and Classic): routes in and out and
+  evolution requirements, from site/data/evolutions.json, with the new
+  partners&#x27; chart icons from zones/chart-icons.
+- The Digi-Guild&#x27;s contracts, bosses, Digi-Mastery and card drops from
+  quests.csv, mastery.csv and card-drops.csv (disabled quests left out).
+- Install steps and an FAQ (site/content), the latest releases read live
+  from the public repository, and a changelog from the git log.</p><p>The routes are worked out at run time, so tools/site_routes.py compiles
+new_ultimates.c under MSVC with stubs, as the chart route test does, and
+writes the JSON. .github/workflows/site.yml builds the site on pushes to
+digi-guild and pushes only the generated pages to the gh-pages branch of
+the public repository Dr-Dark92/DW1-DigiDestined; it needs that
+repository, a deploy key secret (SITE_DEPLOY_KEY) and its Pages setting
+first (site/README.md). No disc files, models, maps or textures go on it.</p></details></li><li><span class="sha">a2e1952</span> <strong>Add Default, Cancel and Apply to the Settings screen</strong><details><summary>Details</summary><p>The Settings screen now edits a copy of the settings instead of saving
+each change at once. A row of buttons under the four lines: Default puts
+every line back to its default (kept only on Apply), Cancel (or
+Triangle) closes leaving the settings as they were, and Apply saves the
+changes to settings.ini and closes. A changed value shows in white until
+it is applied.</p></details></li><li><span class="sha">26ec5dd</span> <strong>Make Otamamon run with his own walk instead of swimming</strong><details><summary>Details</summary><p>When the partner catches up with the tamer the game plays its slot 4
+run (partner.c partnerTickWalking). Otamamon&#x27;s own slot 4 is a swim,
+and his slot 3 was Shellmon&#x27;s run retargeted, which made his fins
+paddle. Slot 4 is now his walk at twice its speed (fast_clip: the looped
+cycle in half the frames, 40 units a frame as the swim, its footstep
+sounds kept), and slot 3 points at his walk clip. Wild Otamamon load the
+same model, so they run the same way.</p><p>The installer&#x27;s C generator does the same; all 62 disc-made partner
+files still match the Python tools byte for byte.</p></details></li><li><span class="sha">55ac947</span> <strong>Add twenty-three partners, in-game Settings and a scrolling chart</strong><details><summary>Details</summary><p>New partners (Digidestined mode), each made from the player&#x27;s disc by a
+Python tool and the installer&#x27;s C port of it (installer/generate.c):
+- tools/donor_partners.py: Dokunemon, Psychemon, Aruraumon, Tsukaimon,
+  ShimaUnimon, J-Mojyamon, NiseDrimogemon, MudFrigimon, Rockmon, Piddomon,
+  Geremon, Vermilimon, Akatorimon, IceDevimon, BlueMeramon, Gururumon,
+  Saberdramon, Soulmon, PlatinumSukamon and Tekkamon, each with its donor&#x27;s
+  skeleton, animations, care, finisher and routes.
+- tools/retarget_partners.py: Myotismon, WaruMonzaemon and Otamamon, their
+  donors&#x27; animations retargeted onto their own skeletons. Myotismon&#x27;s Death
+  Claw (138) and WaruMonzaemon&#x27;s Bear Claw (137); Otamamon has Shellmon&#x27;s
+  animations, Palmon&#x27;s care, sounds and stat targets, Betamon&#x27;s routes, and
+  Hydro Pressure (139, OTAHYDRO.EFE at his mouth, at a Rookie&#x27;s power).
+- Routes past the game&#x27;s six per Digimon (new_ultimates.c), paged on the
+  chart&#x27;s detail page; the chart scrolls to the cursor. Placeholder chart
+  icons for the new forms. The partner model buffer is 0x28000.
+- Deadly Bomb is cast on its target, so its bombs land there.</p><p>In-game Settings (settings.c): camera, game speed, mini map and icons from
+the triangle menu, kept in settings.ini. Scripted runs play at 1.0; a demo&#x27;s
+scripted start too, then the player&#x27;s speed once DW1_INPUT_END hands over
+the keyboard.</p><p>The generators&#x27; encode rounds poses to millionths before rounding to whole
+values: Goburimon&#x27;s feeding jaw landed on .5 ties that fdlibm (the installer)
+and glibc (the Python tools) rounded apart, so GOBR, SNGB and SHAM differed.
+GOBR, SNGB and SHAM are regenerated; all 62 disc-made partner files now come
+out of the installer byte for byte as the Python tools make them.</p></details></li></ul></section><section class="day"><h2><time>2026-12-07</time></h2><ul class="log"><li><span class="sha">f16c414</span> <strong>Make the disc-made files in the installer, from the player&#x27;s own discs</strong><details><summary>Details</summary><p>Nothing made from a disc ships in the installer any more:</p><p>- installer/generate.c ports the partner generators (and WereGarurumon) to
+  C; setup runs them on the copied disc. All 36 partner files match the
+  Python tools byte for byte (numpy&#x27;s operation order, fdlibm maths).
+- The new maps ship as BPS patches against the disc maps they are made
+  from (tools/map_patches.py, zones/map-patches/); TWNC01/GOMI03.TFS&#x27;s
+  other palettes are re-tinted from the disc as encode_background does.
+  Each file is checked against its SHA-256 before it is written.
+- Setup gets an optional DW2 disc step for WereGarurumon.
+- tentomon.py retarget: a bone with no donor keeps its rest turn exactly
+  (Goburimon rig hips swung by gimbal-lock noise); GOBR, SHAM, SNGB remade.</p><p>Test install on an empty folder: 99 files identical to the repository&#x27;s.</p></details></li><li><span class="sha">53bdfa2</span> <strong>Fix garbage ground tiles after an evolution on a field map</strong><details><summary>Details</summary><p>After an evolution on KODA04 the wide view&#x27;s ground broke into dark
+tile-sized blocks (the screen flickered), whatever the species. The
+evolution scene borrows the buffer that holds the map&#x27;s tile file, and
+the game reads the file again afterwards at the same tile pointers, so
+the port&#x27;s copy of the tiles was not taken anew and could hold the
+scene&#x27;s data. readMapTFS is now hooked to retake the copy each time the
+game reads the tile file.</p><p>Scripted evolutions into Agumon and Tentomon on KODA04 now keep the
+ground intact; the silent stop once reported there was not seen.</p></details></li><li><span class="sha">cbbd993</span> <strong>Add more routes into MoriShellmon and WaruSeadramon</strong><details><summary>Details</summary><p>Each had one way in. At the user&#x27;s choice, in Digidestined mode:
+SnowGoburimon and Gotsumon now evolve into MoriShellmon, and Seadramon,
+Coelamon and Devimon into WaruSeadramon, each with its target&#x27;s own
+requirements.</p></details></li><li><span class="sha">c02cf17</span> <strong>Add placeholder chart icons for seven new partners, and a chart demo switch</strong><details><summary>Details</summary><p>ModokiBetamon, MoriShellmon, ToyAgumon, ClearAgumon, SnowAgumon,
+Flarerizamon and Darkrizamon had empty chart cells. Until the user&#x27;s own
+art, they get portraits (the user&#x27;s: &quot;use portraits for now&quot;): renders
+of their own disc models by tools/chart_assets.py, except ToyAgumon and
+ClearAgumon, whose models use a face type the renderer cannot draw;
+theirs are Agumon&#x27;s render tinted. They are disc-model renders, for the
+private repository only.</p><p>DW1_CHART_ALL=1 shows every chart form as raised, for demos; nothing of
+it reaches the save.</p></details></li><li><span class="sha">1d1bc18</span> <strong>Add routes into the Vegiemon variants and three Ultimates</strong><details><summary>Details</summary><p>At the user&#x27;s choice, in Digidestined mode: Palmon and Goburimon now
+evolve into RedVegiemon, Kunemon and Sharmamon into Weedmon (until now
+the Chart&#x27;s shared choice was their only way in; it stays, and the
+choice list shows each variant once). Ogremon and Centarumon reach
+Panjyamon, Nanimon and Numemon reach MetalEtemon (the user&#x27;s first list,
+replacing the rule that he has exactly Etemon&#x27;s predecessors), and
+Hyogamon and Mojyamon reach WereGarurumon. Each route uses its target&#x27;s
+own requirements.</p></details></li><li><span class="sha">52d8e9c</span> <strong>Give RedVegiemon and Weedmon their finishers</strong><details><summary>Details</summary><p>Neither Vegiemon variant had one. At the user&#x27;s naming: Hazard Breath
+(technique 135, RedVegiemon), Vegiemon&#x27;s Sweet Breath in red, and Deadly
+Ivy (136, Weedmon), Green Trap&#x27;s vines from the ground in violet, both at
+Sweet Breath&#x27;s power. tools/vegiemon.py adds each model&#x27;s finisher clip
+and writes the recoloured effects; their original type is Vegiemon, so
+the effects need no other change.</p></details></li><li><span class="sha">d50836e</span> <strong>Give Darkrizamon his own finisher, Dark Flames</strong><details><summary>Details</summary><p>Darkrizamon shared Blaze Burst with Flarerizamon. At the user&#x27;s naming
+he gets Dark Flames (technique 133): the same cast, Fire Tower on
+himself then Red Inferno at the target, in black.</p><p>Near-black colours drawn added came out pale lavender, so both effects
+are drawn subtracted from the scene with their colours turned to greys:
+Fire Tower&#x27;s model faces by their texture pages in the effect file, Red
+Inferno&#x27;s sprites (additive in the game&#x27;s own code) by a sprite routine
+swapped into the game&#x27;s table that subtracts only while Dark Flames&#x27;
+copy of Red Inferno draws.</p></details></li><li><span class="sha">d2341c8</span> <strong>Give the Goburimon family their finishers</strong><details><summary>Details</summary><p>None of the five had one. At the user&#x27;s naming (techniques 128-132):
+Goburi Strike (Goburimon, Pepper Breath), SnowGoburi Strike
+(SnowGoburimon, Ice Needle with its ice 1.8 times as large), Shama Hammer
+(Sharmamon, Megaton Punch in purple), Snow Punch (Hyogamon, Megaton Punch
+then Ice Statue on the target, with its stun chance) and Evil Hurricane
+(Fugamon, Megaton Punch then Wind Cutter). The Rookies&#x27; are at Pepper
+Breath&#x27;s power, the Champions&#x27; at Pummel Whack&#x27;s.</p><p>tools/goburimon.py adds each model&#x27;s finisher clip and writes the effect
+files. The punch combos deal their damage with the punch and play the
+second effect at its impact (galactic_flare.c). Technique numbers can go
+up to 254: the game keeps them in unsigned bytes.</p></details></li><li><span class="sha">f6a51d9</span> <strong>Give the thin partner lines more evolution routes</strong><details><summary>Details</summary><p>A survey of every added form&#x27;s routes found some lines with only one or
+two ways on. At the user&#x27;s choice, in Digidestined mode: Gotsumon gains
+Monochromon, Drimogemon and Ogremon; Tentomon Kuwagamon and Ninjamon;
+SnowGoburimon Mojyamon and Icemon; Sharmamon Ogremon and Ninjamon; and
+Icemon Panjyamon and MegaSeadramon. Each uses its target&#x27;s own
+requirements. Sharmamon and Gotsumon reaching Ogremon lifts the earlier
+rule that only Goburimon does; the route test now says so.</p></details></li><li><span class="sha">37cb33f</span> <strong>Add the Agumon family as partners, with Blaze Burst</strong><details><summary>Details</summary><p>ToyAgumon, ClearAgumon and SnowAgumon share Agumon&#x27;s skeleton, so his
+partner animations, care and stat targets go to them; Koromon evolves
+into each, and each into Greymon, Meramon, Tyrannomon, Monochromon,
+Flarerizamon and Darkrizamon. Toy and Clear have Pepper Breath on the
+disc; SnowAgumon gets it.</p><p>Flarerizamon and Darkrizamon become Champions (the user&#x27;s): Agumon&#x27;s
+animations are retargeted onto their own skeleton
+(tools/agumon_variants.py), with Greymon&#x27;s care. They come from the
+variants and the fire Rookies Goburimon and Muchomon, and go on to
+MetalGreymon and SkullGreymon, or Megadramon and Master Tyrannomon.
+Their finisher Blaze Burst (technique 127) casts Fire Tower on the
+caster, then fires Prominence Beam (Flarerizamon) or Red Inferno
+(Darkrizamon); the beam&#x27;s hit carries the damage, at Fireball&#x27;s power.</p><p>The chart gains all five; the Rookie and Champion columns space their
+rows closer to fit. All test suites pass.</p></details></li><li><span class="sha">8c015a2</span> <strong>Add ModokiBetamon, MoriShellmon and WaruSeadramon as partners</strong><details><summary>Details</summary><p>A tracker of the Digimon that could still become partners:
+tools/partner_candidates.py surveys every species on the disc (its
+stage, the partner animation slots its model lacks, the partners sharing
+its skeleton, its finisher, where it is met) into
+docs/task-master/partner-candidates.csv.</p><p>From it, three water Digimon that share a partner&#x27;s skeleton bone for
+bone become partners in Digidestined mode (the user&#x27;s choices).
+tools/water_partners.py gives each its donor&#x27;s partner animations
+(Betamon, Shellmon, MegaSeadramon), and the donors&#x27; care, sounds and
+stat targets go with them. Their finishers are their donors&#x27;: Electric
+Shock (ModokiBetamon has it already), Hydro Pressure and Mail Strome,
+each with the donor&#x27;s clip. Routes: Tanemon -&gt; ModokiBetamon -&gt; Betamon&#x27;s
+Champions or MoriShellmon -&gt; MegaSeadramon or WaruSeadramon. The chart
+gains ModokiBetamon and MoriShellmon and turns WaruSeadramon&#x27;s preview
+into a partner cell.</p></details></li><li><span class="sha">9c84670</span> <strong>Write down the plan for the public demo-beta-0.5.0</strong><details><summary>Details</summary><p>The user&#x27;s decisions for the first public release (the current build with
+every feature; nothing made from the discs shipped; the installer porting
+the generators to C to make the partner files, WereGarurumon and the new
+maps from the player&#x27;s own discs), the audit of which files are
+disc-derived, and the steps in order, so the work can resume on another
+machine. AGENTS.md points to it.</p></details></li><li><span class="sha">e07464d</span> <strong>Keep the generated partner models and effects in the repository</strong><details><summary>Details</summary><p>The new partners&#x27; models and finisher effects are made from the user&#x27;s
+DW1 disc by the tools/ generators and were kept only in local build
+folders, so a fresh checkout on another machine had no Tentomon,
+Goburimon or Gotsumon family, Vegiemon variants, Muchomon, Master
+Tyrannomon or DemiMeramon, and the evolution chart showed them only as
+previews. At the user&#x27;s request (the repository is private) the 18 files
+now live in zones/partner-assets/ at the paths the game loads them from,
+and build.py copies them from there instead of from the build/*-assets
+folders. The generators can write straight into that folder; the README
+lists the commands. A public installer must still make them from the
+player&#x27;s own discs.</p></details></li></ul></section><section class="day"><h2><time>2026-12-06</time></h2><ul class="log"><li><span class="sha">b049ed4</span> <strong>Give Gotsumon, Icemon and Meteormon their finishers</strong><details><summary>Details</summary><p>None of the three has a finisher on the disc. Three new techniques, each
+its source&#x27;s data at another finisher&#x27;s power:
+- Rock Fist (124, Gotsumon): Megaton Punch at Pepper Breath&#x27;s power.
+- Iceball Bomb (125, Icemon): Magma Bomb in the Cryo Bomb&#x27;s ice colours,
+  at Fist of the Beast King&#x27;s power.
+- Galactic Flare (126, Meteormon): at Genocide Attack&#x27;s power. Magma
+  Bomb&#x27;s rock is made in the sky above the target and thrown down by a
+  stand-in for Meteormon; its burst deals the damage, then Meltdown
+  breaks out at the target as a visual follow-up (galactic_flare.c, a
+  BTL_startEFE hook).</p><p>tools/gotsumon.py writes the effect files and adds each model&#x27;s finisher
+animation slot; partner_tables.c adds the finishers in Digidestined mode.
+DW1_MAX_FOES=1 starts every opponent at maximum stats, for watching
+techniques.</p></details></li><li><span class="sha">c2f47d5</span> <strong>Make the Gotsumon line partners and give WereGarurumon routes</strong><details><summary>Details</summary><p>Gotsumon, Icemon and Meteormon become partners in Digidestined mode when
+their models from tools/gotsumon.py are in build/gotsumon-family-assets
+(build.py copies them). Routes: Tsunomon -&gt; Gotsumon -&gt; Icemon -&gt;
+Meteormon, plus Penguinmon and Betamon -&gt; Icemon and Monochromon and
+Drimogemon -&gt; Meteormon. Icemon copies Frigimon&#x27;s requirements and
+Meteormon Gigadramon&#x27;s; Gotsumon has a Tsunomon Rookie&#x27;s with HP, Offense
+and Defense as his stats so he does not tie with SnowGoburimon. Care and
+stat targets come from Gabumon, Frigimon and Gigadramon, care sounds from
+Frigimon&#x27;s bank. They have no finisher yet. Without the models the Chart
+keeps its preview.</p><p>WereGarurumon now evolves from Garurumon, Leomon and Frigimon with
+Panjyamon&#x27;s requirements, Defense and Speed swapped, and has a chart cell
+with the user&#x27;s icon. The last Ultimate column spaces its rows closer to
+fit twelve forms.</p><p>The chart route tests cover both; scripted runs evolved along every new
+route.</p></details></li><li><span class="sha">80cb625</span> <strong>Add playable Digimon variants and expand the evolution chart</strong><details><summary>Details</summary><p>Add the Vegiemon, DemiMeramon, Muchomon, and Master Tyrannomon branches with local animation generation, donor sound banks, and chart portraits. Add retargeted Gotsumon-family animation previews and cover the new routes and chart layout in tests.</p></details></li></ul></section><section class="day"><h2><time>2026-12-05</time></h2><ul class="log"><li><span class="sha">bec7788</span> <strong>Add guild ranks, Digi-Bank growth, co-op guild sharing and a camera per player</strong><details><summary>Details</summary><p>- Guild ranks Wood to Platinum by QP; augments bought tier by tier, with a
+  refund for saves that break the gate.
+- Digi-Bank: stored Digimon earn half EXP and age at half speed; ready
+  evolutions show on the HUD, in the bank list and in status.
+- Co-op: player 2 follows player 1&#x27;s guild over the link, and claims pay both;
+  the mini map shows the other player; both halves use the new player card.
+- Shared fights on big maps: each half follows that player&#x27;s own Digimon,
+  cropped from the wide frame, with the HUD drawn apart and the fighters&#x27;
+  labels moved with them.</p></details></li><li><span class="sha">88b9b21</span> <strong>Add the Goburimon family partners and their evolution routes</strong><details><summary>Details</summary><p>Goburimon, SnowGoburimon and Sharmamon become playable Rookies from
+Koromon, Tsunomon and Tanemon, with Ogremon, Hyogamon and Fugamon as
+their Battle Champions and Meramon, Frigimon and Drimogemon as the
+elemental routes. The Champions lead on to Giromon/MetalGreymon,
+Panjyamon/MegaSeadramon and Mamemon/Vademon. Betamon (Virus, Ice) also
+evolves into Hyogamon and Kunemon (Virus, Air) into Fugamon. Vademon
+gets regular Digidestined requirements; Classic restores its original
+special triggers and every original route.</p><p>The forms are enabled only when the generated MMD overrides
+(tools/goburimon.py) are present. They borrow Ogremon&#x27;s care clips and
+voice. The chart gains a second Rookie lane, the new portraits and an
+&quot;Also from&quot; footer for a sixth predecessor. PlatinumSukamon moves to
+Ultimate with Etemon&#x27;s encounter stats, and Gigadramon, Geremon,
+PlatinumSukamon and WaruSeadramon get chart cells.</p></details></li></ul></section><section class="day"><h2><time>2026-12-04</time></h2><ul class="log"><li><span class="sha">c935064</span> <strong>Add the guild building, evolution chart and gameplay fixes</strong><details><summary>Details</summary><p>Add Panjyamon&#x27;s guild interior and recruitment-specific exterior artwork, projected walking paths, safe entrance and exit scripts, and installer asset mappings. Extend the evolution chart for Tentomon, Panjyamon and MetalEtemon, with original-model thumbnails generated locally and MetalEtemon sharing Etemon&#x27;s predecessors.</p><p>Halve hunting targets with a 100-kill cap, double quest Bits and EXP, filter replacement-only chip drops, and show the original evolution-ready status icon. Include the pending wild scaling, Native Forest spawn, Kuwagamon combat asset and replacement model cleanup fixes.</p><p>Preserve the isolated WarGreymon preview tools and detailed handover without enabling the preview in gameplay. Include regression tests and validation documentation.</p><p>Validation: final native build compiled 221/221; all eight guild-building scenarios and head-buffer/path checks passed. Guild 593 checks, wild scaling, model lifecycle, Kuwagamon asset selection, replacement drop filtering and six DW2 motion parser tests passed. Saves and protected baselines are unchanged; build output and disc-derived partner packs remain untracked.</p></details></li></ul></section><section class="day"><h2><time>2026-12-03</time></h2><ul class="log"><li><span class="sha">3b55d63</span> <strong>Add isolated WarGreymon native preview</strong><details><summary>Details</summary><p>Package local rigid-part geometry and decoded motion for the native renderer, with debug playback, Greymon voice banks and separate memory cards. Publish the reusable motion and contact tooling without generated assets.</p></details></li><li><span class="sha">6113e03</span> <strong>Polish Tentomon partner animations, sounds and finisher</strong><details><summary>Details</summary><p>Use Palmon care sounds, refine the shell and wing loops, and give Super Shocker a gold palette and Pepper Breath&#x27;s base power.</p></details></li><li><span class="sha">208a3a0</span> <strong>Make Tentomon a partner, with his finisher Super Shocker</strong><details><summary>Details</summary><p>Tentomon (species 111) is an enemy on the disc and his model lacks 20 of
+the animations every partner has. tools/tentomon.py borrows Kabuterimon&#x27;s
+(the user&#x27;s choice), retargeted onto Tentomon&#x27;s skeleton through body
+space so he keeps his own proportions, and writes his model as a local
+mod file. When he moves his back shell opens and his wings beat.</p><p>- The partner tables (care, food distance, evolution stat targets,
+  requirements and routes) grow to all 192 species, and the partner
+  model buffer to 0x20000, so a species past 65 can be a partner.
+  Tentomon takes Kunemon&#x27;s care and stat targets.
+- Super Shocker (technique 123) is Electro Shocker at a Rookie
+  finisher&#x27;s power (95); its effect file is Electro Shocker&#x27;s with its
+  source bones made Tentomon&#x27;s.
+- In Digidestined mode Tanemon evolves into Tentomon when Offense is
+  the highest stat, and Tentomon into Kabuterimon.
+- DW1_PARTNER_ANIMS plays partner animations in turn for tests.
+- docs/task-master/HANDOVER-PARTNERS.md hands the new partners over.</p><p>Tentomon&#x27;s look in play, Super Shocker and the Tanemon route are not yet
+verified in play.</p></details></li><li><span class="sha">bc82fd0</span> <strong>Keep WereGarurumon&#x27;s model and Wolf Claw&#x27;s effect in the repository</strong><details><summary>Details</summary><p>The model, texture and finisher effect made from the discs by
+tools/weregarurumon.py are now kept in zones/weregarurumon/ and listed in
+zones/user-maps.txt, so every build and the installer place them beside
+dw1.exe as the user&#x27;s maps are. The user&#x27;s choice: this repository is
+private and never published; AGENTS.md notes it as the one exception to
+not committing disc-derived files.</p></details></li><li><span class="sha">b0dd165</span> <strong>Add WereGarurumon as a partner, with his finisher Wolf Claw</strong><details><summary>Details</summary><p>WereGarurumon takes DW1&#x27;s own unused WereGarurumon entry (species 62),
+whose evolution stat targets, requirements and Moon Mirror item the game
+already has. He uses Panjyamon&#x27;s data, skeleton, care and animations with
+a model made from the player&#x27;s Digimon World 2 disc: DW2&#x27;s WereGarurumon
+is built on Panjyamon&#x27;s skeleton, so tools/weregarurumon.py puts his parts
+on Panjyamon&#x27;s bones and writes the model, texture and effect as local mod
+files. Nothing from either disc is committed.</p><p>His finisher, Wolf Claw, is a new technique (122): Fist of the Beast King
+with its effect turned red. The technique tables grow past 122, the
+finisher checks in battle, evolution and partner setup accept it, and its
+effect file comes from the mods folder.</p><p>Also:
+- The Scrap Yard&#x27;s PlatinumSukamon clone moves from 62 to 186; the
+  Champion-to-Ultimate plan and its table are regenerated.
+- getOriginalType answers for the port&#x27;s species from 180 up, so their
+  technique effects find their bones instead of crashing.
+- Test switches: DW1_GUILD_BOSS_SPECIES puts any species in a boss&#x27;s
+  place, DW1_EVOLVE accepts !&lt;species&gt; for a forced evolution, and
+  DW1_FINISHER charges the opponents&#x27; or the partner&#x27;s finisher gauge.</p></details></li><li><span class="sha">5abb6a6</span> <strong>Let Panjyamon, Gigadramon and MetalEtemon be evolved into</strong><details><summary>Details</summary><p>The game has all three nearly ready as partners (species data, evolution
+stat targets, and the Noble Mane, Giga Hand and Metalbanana items), but
+nothing evolves into them. In Digidestined mode they now have routes and
+conditions, the user&#x27;s design:</p><p>- Panjyamon from Leomon, Frigimon, Mojyamon and Garurumon; Gigadramon
+  from Airdramon, Tyrannomon, Devimon and Greymon; MetalEtemon from
+  Sukamon, Nanimon and Numemon. Each takes a free slot, so no original
+  route is lost.
+- Panjyamon becomes an Ultimate, with stat targets between Gigadramon&#x27;s
+  and MetalEtemon&#x27;s, and Noble Mane is taken by a Champion.
+- Classic keeps the original game.</p><p>The evolution requirement and path tables are grown past 62 (build.py
+renames the game&#x27;s definitions, new_ultimates.c defines larger ones), the
+port&#x27;s evolution menus accept species 63-65, and the chart shows an
+empty box for them since it has no pictures past the original 61.
+DW1_EVOLVE can now chain evolutions for tests.</p></details></li></ul></section><section class="day"><h2><time>2026-12-02</time></h2><ul class="log"><li><span class="sha">d681262</span> <strong>Add pity counters and fix duplicate recruitment stat scaling</strong><details><summary>Details</summary><p>Apply count-multiplier pity to critical hits, elemental essence and battle cards, preserving excluded rolls and saving reward counters. Remove the second recruitment-stat application so wild bonuses remain +25% or +50%.</p><p>Add regression coverage and document the validated build, installation evidence and December 3 recording sessions. Recording saves and build output remain local.</p></details></li><li><span class="sha">946a508</span> <strong>Let defeated Digimon drop their own card</strong><details><summary>Details</summary><p>A new Digidestined option, Card drops, on by default. Each enemy beaten
+in a won fight has a 1% chance to drop its own Digimon card, matched by
+name, so enemy copies and the port&#x27;s clones count but look-alikes don&#x27;t.
+37 wild species have a card (docs/task-master/card-drops.csv). The card
+shows in the victory box, is given only on a win, and stops at the
+game&#x27;s limit of 9. The Arena drops nothing. DW1_CARD_RATE=&lt;percent&gt;
+forces the rate for demos.</p></details></li><li><span class="sha">49d3b06</span> <strong>Raise the attribute and critical multipliers, and add a crit demo switch</strong><details><summary>Details</summary><p>The user&#x27;s revised table: favoured x1.5, unfavoured x0.75, a critical
+x1.5, a favoured critical x2.0 and an unfavoured critical x1.25, with
+1% crit chance per 100 Brains (9.99% at 999). The multipliers are kept
+in hundredths so x0.75 and x1.25 are exact. DW1_CRIT=&lt;percent&gt; sets
+every attacker&#x27;s crit chance for demos and tests; it is never saved.</p></details></li><li><span class="sha">ee1492c</span> <strong>Add critical hits and the attribute triangle</strong><details><summary>Details</summary><p>A new Digidestined option, Crits and attributes, on by default. Every
+Digimon hit can crit (x1.5) with a chance of Brains x 9.9 / 999 percent,
+and the partner adds Digi-Mastery&#x27;s new Precision skill (+1% a tier to T5,
+10% at T6). Vaccine beats Virus, Virus beats Data, Data beats Vaccine
+(x1.2), and the reverse is x0.8; a favoured crit is x1.7 and an
+unfavoured crit x1.2. Damage numbers show which: yellow, blue, orange,
+red and green. The tamer&#x27;s bombs are left out, and older saves start
+with the option on.</p></details></li><li><span class="sha">519b443</span> <strong>Polish Digi-Guild encounters and add game mode choices</strong><details><summary>Details</summary><p>Keep bosses facing the player, move Giromon to GIAS04 with Biyomon
+protected, and stop partner walk drift during boss dialogue. Stage
+Panjyamon&#x27;s recruitment in clear terrain and finish his farewell before
+he runs off.</p><p>Keep custom city and recruitment features out of Classic. Add a bundled
+recruitment toggle and independent Digidestined options, plus saved
+Classic difficulty choices that scale enemy stats.</p><p>Sync the quest sheet, setup guide and handovers with the latest
+playtests, and update the regression harnesses.</p></details></li><li><span class="sha">2d4fe5d</span> <strong>Write a local handover for ChatGPT, and keep the boss test tools</strong><details><summary>Details</summary><p>AGENTS.md is the entry point for an agent working on the Linux machine:
+the user&#x27;s rules, the machine&#x27;s paths, building, running and testing,
+the port&#x27;s features, the boss work and where it stopped, and lessons.
+tools/boss-tools/ keeps the map survey, map centre, spawn, technique and
+scripted-run helpers used for the bosses. HANDOVER-CHATGPT.md points to it.</p></details></li><li><span class="sha">ad11605</span> <strong>Move the other three bosses to their maps&#x27; middle, and write a boss handover</strong><details><summary>Details</summary><p>BlueMeramon, Giromon and Myotismon now stand in the middle of FRZL06,
+GIAS08 and MIHA01, as Vermilimon does in KODA04 (built, not yet tested).
+docs/task-master/HANDOVER-BOSSES.md describes the boss fights, how to
+build and test them on Linux, and what is left.</p></details></li><li><span class="sha">f805b1a</span> <strong>Give each boss its map alone, and let it speak before it runs off</strong><details><summary>Details</summary><p>While a boss waits, the map&#x27;s other Digimon are taken off and no world
+event starts there. Vermilimon moves to the middle of KODA04. After a
+won fight the game&#x27;s escape waits until the boss has said its parting
+line and the notice has shown, then it runs off. It plays its idle
+stance while it talks instead of standing frozen.</p></details></li><li><span class="sha">1cf80c2</span> <strong>Give the Digi-Guild&#x27;s four bosses their own fights</strong><details><summary>Details</summary><p>Once a boss quest is taken, its boss waits on a clear spot of its region
+(Vermilimon in KODA04, BlueMeramon in FRZL06, Giromon in GIAS08, Myotismon
+in MIHA01). Talk to it, pick Fight! or Not now, and fight it 1v1 at 9,000
+HP/MP and 900 stats with the approved techniques. A win makes the quest
+claimable; a loss or flight leaves it standing again at full HP; Square on
+the Boss tab drops it.</p></details></li><li><span class="sha">9c14cd7</span> <strong>Keep the wide view in battles, and let swapped Digimon move as before</strong><details><summary>Details</summary><p>Battles on the field now keep the wide frame (frame.c wide_state:
+GAME_STATE 0 to 3) instead of zooming in, and the fighters spread to
+fill it: build.py&#x27;s battle_main edits multiply the distances fighters
+hold from their target and back away to by the view&#x27;s spread squared
+(port_battle_spread_sq; reach and contact stay the game&#x27;s own). A hook
+on getEntityScreenPos measures a fighter at the game&#x27;s own projection
+and places it in the wide view, so HP bars and the numbers over
+fighters stay on them; the field keeps the game&#x27;s answer. The Arena,
+the tournament, Classic&#x27;s camera and F9 keep the game&#x27;s own view.</p><p>Built-in swaps now keep the replaced Digimon&#x27;s movement (follow mode,
+facing, tracking range, return point, walk speeds, waypoints) instead
+of a plain mode 3 with none, which left them idle; the log&#x27;s
+&quot;workbench: source&quot; lines give each one&#x27;s mode and waypoints.</p><p>Tested on the Linux build: a wide fight on MAYO03 with its HP bar and
+numbers on the fighter; GOMI01&#x27;s Numemon and MAYO03&#x27;s Ogremon take
+mode 12 and their waypoints and walk.</p></details></li><li><span class="sha">0392481</span> <strong>Make Dokunemon&#x27;s Champion a wild Kuwagamon</strong><details><summary>Details</summary><p>The user&#x27;s pick (Kunemon&#x27;s line): the 5 Dokunemon spots of the Tier 2
+Rookie swaps become Kuwagamon instead of Yanmamon. Kuwagamon has no
+battle record on the disc, so the swaps build one: Yanmamon&#x27;s record
+with species kuwagamon_wild (184, a clone of the Beetle Land recruit
+169, apart from it) and its own techniques (BUILT_RECORDS in
+rookie_champion_plan.py, own_moves in BUILT_IN). Kuwagamon (169)
+joins the essence sheet (Champion; Grass or Wind), which the clone
+uses. Tsukaimon keeps Soulmon. The frozen plan&#x27;s 5 rows, the table
+and the catalog follow. Tested: test_guild and
+test_player_progression pass; a night battle with one on MAYO01.</p></details></li></ul></section><section class="day"><h2><time>2026-12-01</time></h2><ul class="log"><li><span class="sha">80a9bad</span> <strong>Open Andromon&#x27;s cave on walking in and out (way in not yet tested)</strong><details><summary>Details</summary><p>The cave&#x27;s way out to KODA07 and its way in from it now open as the
+tamer walks into them, with no button, once he has stepped off since
+the map loaded. Talking to the cave&#x27;s Andromon still waits for Cross.
+Tested: the walk-in way out. Still to test in game: the way in from
+KODA07, and arriving outside without being sent back in.</p></details></li><li><span class="sha">0b29d89</span> <strong>Open File City C&#x27;s workshop and lab doors on walking in</strong><details><summary>Details</summary><p>The workshop&#x27;s and the lab&#x27;s doors, in from the plaza and back out,
+now open as the tamer walks into them, as the game&#x27;s own exits do,
+with no button. A door opens only once the tamer has stepped off it
+since the map loaded, as arriving puts him inside the way back. The
+Residential Area hatch and Andromon&#x27;s cave still wait for Cross.</p></details></li><li><span class="sha">cc4e475</span> <strong>Grow the species tables past 180 and give the port&#x27;s Digimon their own IDs</strong><details><summary>Details</summary><p>The game&#x27;s species tables (DIGIMON_DATA, the skeletons, model files,
+original types and battle sounds) are renamed GAME_* at their
+definitions and the port&#x27;s, of 192, take their names; model.c&#x27;s four
+checks against 180 allow them. Four clones then keep the port&#x27;s
+Digimon apart from the game&#x27;s own: the port&#x27;s Andromon (180) and
+Ogremon (181) in their maps and scenes, and the wild Ogremon (182, a
+Small Recovery at 10% instead of the story&#x27;s HP Chip) and Andromon
+(183) of the Rookie and Champion swaps. The Digi-Dex, portraits and
+essences treat a clone as its source.</p><p>The port&#x27;s Ogremon and Andromon no longer add prosperity, as the
+original ones still join with their own. Panjyamon&#x27;s approved
+challenge stats are his proposal raised 20%.</p></details></li><li><span class="sha">2e0d1ef</span> <strong>Add a Quests button to the menu, with quests pinned under the clock</strong><details><summary>Details</summary><p>The triangle menu&#x27;s ninth option, QUEST (after DEX and BANK, in the
+Chart&#x27;s never-offered slot), opens a Quests screen in Modded mode: the
+running contracts with their kills, a boss taken, and every quest
+waiting to be claimed. X pins or unpins one, three at most; pinned
+quests show with their progress under the clock in the game&#x27;s letters
+and slide away with it. Pins are saved on the guild line and leave by
+themselves once their quest is claimed or dropped.</p></details></li><li><span class="sha">3a84389</span> <strong>Give the progression test stand-ins for the wild regen&#x27;s game links</strong><details><summary>Details</summary><p>augment.c&#x27;s wild regeneration now calls port_coop_entity_slot,
+port_guild_wild_spot and addEntityText and reads ENEMY_COUNT; the test
+compiles augment.c on its own, so it needs them to link. None of its
+tests fight, so the stand-ins do nothing.</p></details></li><li><span class="sha">66ae7b4</span> <strong>Raise the wild regen to 0.5% of max HP every five seconds</strong><details><summary>Details</summary><p>The user&#x27;s call: the wild Digimon&#x27;s regeneration after any Ultimate
+augment doubles from 0.25% to 0.5% of max HP every five seconds of
+battle (WILD_REGEN_HUNDREDTHS 50). Rerun on TROP02: +21 HP a tick on
+a 4,200-HP H-Kabuterimon, about 6% of its HP a minute.</p></details></li><li><span class="sha">0b3e9a3</span> <strong>Show wild regen ticks as the green heal number</strong><details><summary>Details</summary><p>Each wild regen tick now shows its gain over the Digimon as a green
+number with the heart icon, the one a healing item shows in battle
+(addEntityText, colour 0xB, icon 1, at the fighter&#x27;s slot). Seen in a
+captured fight with a 4,200-HP H-Kabuterimon: a green 10 or 11 on
+each five-second tick.</p></details></li><li><span class="sha">f94cccf</span> <strong>Let wild Digimon regenerate HP once any Ultimate augment is bought</strong><details><summary>Details</summary><p>In Modded mode, once any part&#x27;s Ultimate augment is bought at
+Andromon&#x27;s lab, every wild Digimon in a fight (a Digi-Guild hunting
+spot: not story fights, bosses or recruits) regenerates 0.25% of its
+max HP every five seconds of battle time, fractions carried, never
+from 0 and never past its max (wild_regen in augment.c, beside the
+partner&#x27;s regen). Tested on TROP02: +10/+11 HP a tick on a 4,200-HP
+H-Kabuterimon with a Head Ultimate, none with only a Tier 4. DESIGN.md
+documents it with a table of every milestone that strengthens the
+wild Digimon.</p></details></li><li><span class="sha">3c26531</span> <strong>Turn half the disc&#x27;s wild Champion spots into Ultimates at Tier 4</strong><details><summary>Details</summary><p>Once any Tier 4 augment is bought at Andromon&#x27;s lab, 81 of the 195
+original wild Champion spots become their proposed Ultimates
+(psx/src/champion_ultimates.h, from the frozen
+docs/task-master/champion-ultimate-plan.csv; tools/wild_champions.py
+exports the Champions and their proposals). By the user&#x27;s choices:
+- They fight with their Ultimate record&#x27;s stats, plus the wild bonus.
+- Andromon, Megadramon, H-Kabuterimon, Etemon, Phoenixmon and
+  MegaSeadramon have no record on the disc: theirs are built from a
+  fallback Ultimate&#x27;s record with the proper species and its own
+  techniques (first three and signature, 40/30/20/10).
+- The nine Ultimates missing from the essence sheet are added.</p><p>BUILT_IN rows now carry a tier (0, 2 or 4, via augment.c
+port_augment_any_tier), keep_stats and own_moves. task_catalog.py
+mirrors the swaps with their template stats: 106 Rookie, 191 Champion
+and 91 Ultimate wild spots at Tier 4. guild_data.py keeps a swap on a
+one-time species&#x27; name as a hunting spot (381). Tested: test_guild and
+test_player_progression pass; Tier 3 changes nothing on FACT01, Tier 4
+gives Andromon and Etemon there, and a battle with a built
+H-Kabuterimon ran to its results.</p></details></li><li><span class="sha">689c798</span> <strong>Switch the Rookie-to-Champion swaps on with any Tier 2 augment</strong><details><summary>Details</summary><p>The 70 swaps now apply only once any Tier 2 augment is bought at
+Andromon&#x27;s Augmentation Lab (any part, Spirit&#x27;s included; the user&#x27;s
+trigger): augment.c&#x27;s port_augment_any_tier(1), checked as each map
+loads through BUILT_IN&#x27;s after_augment_t2 flag, which
+rookie_champions.h sets on every row. Trash Mountain&#x27;s Numemon stay
+always on. DW1_CHAMPION_SWAPS=1 or 0 forces them for tests. Checked
+on MAYO03: no swaps with no augments or a Tier 1, both Ogremon with a
+Tier 2.</p></details></li><li><span class="sha">d2e1f57</span> <strong>Turn half the wild Rookie spots into Champions</strong><details><summary>Details</summary><p>In Modded mode 70 of the 170 wild Rookie spots become their Champions
+(psx/src/rookie_champions.h, generated from the frozen plan
+docs/task-master/rookie-champion-plan.csv by tools/rookie_champion_plan.py).
+Each is a spawn_editor.c BUILT_IN same-slot swap that keeps the spot&#x27;s
+post, hours and stats and copies moves and AI from an exact template
+record (template_at: map and slot, not the species&#x27; first record on
+the disc). 12 spots stay Rookies, as their maps would pass five
+species counting every record; the four Champions without a battle
+record are replaced by Soulmon, Icemon, Yanmamon and Gekomon.</p><p>task_catalog.py reads the plan&#x27;s swaps, so the catalog has 106 Rookie
+and 272 Champion spots and the guild keeps its 381. Ogremon joins the
+essence sheet (Champion; Fire or Grass) for its 19 new spots. Tested:
+test_guild and test_player_progression pass; MAYO03, GIAS03 and
+MIST06 load their swaps in game and a battle with a new Ogremon ran.</p><p>The Linux toolchain&#x27;s cl also turns MSVC telemetry off: vctip.exe
+crashed under Wine whenever a test linked.</p></details></li><li><span class="sha">10c5fc1</span> <strong>Map the planned Rookie-to-Champion spots, one by one</strong><details><summary>Details</summary><p>Planning only, no game code: tools/rookie_champion_plan.py writes
+docs/task-master/rookie-champion-plan.csv, every wild Rookie spot with
+whether it changes, its Champion, the record whose moves and AI it
+would copy, and the Champion&#x27;s own stats. By the default rules (every
+second spot of each species; Soulmon, Icemon, Yanmamon and Gekomon for
+the four Champions without a battle record; spots keep their stats),
+73 of 170 spots change, 9 are blocked by the 5-species map limit and
+88 stay. The handover summarises it and lists the steps for later.</p></details></li><li><span class="sha">450f45b</span> <strong>Treat Tentomon and Otamamon as one-time encounters, not wild</strong><details><summary>Details</summary><p>Tentomon in Beetle Land (5 spots) and Otamamon in Geko Swamp (1) are
+one-time encounters, so like Myotismon&#x27;s story fight they are no longer
+hunting spots (ONE_TIME in guild_data.py): guild_data.h has 381 wild
+spots, and the wild stat bonus skips them. The wild Rookie exports now
+list 170 spots of 13 species, and the docs and the Rookies-to-Champions
+handover carry the new counts.</p></details></li><li><span class="sha">05e101c</span> <strong>Hand over the plan to turn half the wild Rookie spots into Champions</strong><details><summary>Details</summary><p>Planning only: the inputs, how a spot can change today (BUILT_IN
+same-slot swaps), the limits found (four Champions without a battle
+record, no species entries left for clones, seven maps that would pass
+five species), the decisions for the user, and the knock-on effects on
+the guild&#x27;s pools and rewards.</p></details></li><li><span class="sha">ac586f3</span> <strong>Export the wild Rookies with their spawns, stats and proposed Champions</strong><details><summary>Details</summary><p>tools/wild_rookies.py writes docs/task-master/wild-rookie-spawns.csv
+(176 spots of 15 species) and wild-rookie-evolutions.csv (42 stat
+sets, each with a proposed Champion and its stats). The game has no
+evolutions for these enemy-only species, so each Champion is a
+proposal from the franchise&#x27;s lines among the game&#x27;s Champions, with
+its basis and where its stats come from. DESIGN.md describes both.</p></details></li><li><span class="sha">fda5479</span> <strong>Raise wild Digimon&#x27;s stats 25% per Ogremon and Andromon recruited</strong><details><summary>Details</summary><p>In Modded mode, once Ogremon&#x27;s Bomb Workshop opens the wild Digimon&#x27;s
+HP, MP, Offense, Defense, Speed and Brains rise 25%, and 25% more once
+Andromon&#x27;s Augmentation Lab opens: +50% with both, added, not
+compounded. Wild means the Digi-Guild&#x27;s hunting spots
+(port_guild_wild_spot), so story fights, bosses and recruits keep
+theirs. HP and MP stop at 9,999 and the rest at 999; Bits, EXP and
+drops are unchanged. DW1_WILD_BONUS=&lt;percent&gt; forces it for tests.</p></details></li><li><span class="sha">2103875</span> <strong>Build on Linux with MSVC under Wine, and make the Scrap Yard playable</strong><details><summary>Details</summary><p>Linux build: tools/linux-toolchain stands in for cl, link, ml and
+dumpbin. cl is Microsoft&#x27;s own cl.exe 14.44 under Wine (msvc-wine,
+~/.msvc), with xwin&#x27;s Windows SDK, lld-link and llvm-mc. clang-cl
+won&#x27;t do: about a hundred decomp functions end without a return and
+rely on what cl leaves in EAX, so every battle crashed. build.py uses
+the stand-ins off Windows; link.py keeps C runtime names out of the
+PS1 address table; four declarations cl allowed now agree for clang.</p><p>Scrap Yard, tested in game:
+- Camera zoomed out (viewer distance 580) and the floor made to reach
+  the painted dirt with smoothed edges: 1,512 tiles, no snagging.
+- Spawns, enemy spots and exits are placed from design.json&#x27;s points.
+- Its enemies are set with autotalk, so touching one starts a battle.
+- Clones use their source species&#x27; model folder and ALLTIM texture
+  slot (build.py patches model.c through port_species_model()).</p></details></li><li><span class="sha">56d7147</span> <strong>Give the Scrap Yard GOMI01&#x27;s settings: its sounds, time of day and palettes</strong><details><summary>Details</summary><p>Map 250 now copies GOMI01&#x27;s map-table entry instead of GOMI02&#x27;s, and
+its TFS is built on GOMI01&#x27;s: the painting takes the day palette, and
+dusk and night are re-tinted as GOMI01&#x27;s are. Only the camera and tile
+layout stay GOMI02&#x27;s, as GOMI01&#x27;s tall 4x8 view doesn&#x27;t fit the
+painting. The catalog generator copies GOMI01&#x27;s entry too.</p></details></li><li><span class="sha">ffebfd3</span> <strong>Add Trash Mountain&#x27;s Scrap Yard and Numemon and PlatinumSukamon clones for wild spots</strong><details><summary>Details</summary><p>Species clones (psx/src/species_clones.c) take the game&#x27;s two unused
+species entries and copy every table keyed by species (data, model
+file, skeleton, battle sounds, effects type):
+- 114 numemon_normal_spawn: the Sewer Numemon with an MP Floppy drop.
+- 62 platinumsukamon_normal_spawn: PlatinumSukamon as an Ultimate.</p><p>Trash Mountain (Modded mode only):
+- GOMI01&#x27;s three Psychemon spots become numemon_normal_spawn, keeping
+  Psychemon&#x27;s stats, hours and Bits (spawn_editor.c BUILT_IN).
+- The Scrap Yard (GOMI03, map 250, psx/src/scrap_yard.c) sits between
+  GOMI01 and GOMI02. tools/trash_mountain_scrap_yard.py builds it from
+  the user&#x27;s painting through GOMI02&#x27;s camera: 664 floor tiles, ramp
+  exits both ways. Numemon and Geremon by day, Sukamon and Numemon by
+  night, and the Ultimate PlatinumSukamon day and night.</p><p>The essence sheet gains species 114, 62 and Sukamon (39). The catalog
+generator knows the port&#x27;s species, replacements and map, and the
+guild now has 387 wild spots. DESIGN.md and HANDOVER.md describe it
+all; nothing is tested in game yet (no Windows build here).</p></details></li><li><span class="sha">5846516</span> <strong>Let Triangle leave the guild menu, stub Panjyamon in the world-events test, and document Phase 2</strong><details><summary>Details</summary><p>The game&#x27;s selection reports Triangle as its last line, the same as
+picking More..., so the menu notes a fresh Triangle press and leaves.
+test_world_events.c gets stubs for port_panjyamon_owns and
+port_panjyamon_teardown. mastery.csv describes Hunter as one roll per
+defeated enemy (through guild_data.py --fix-sheets). DESIGN.md covers
+Panjyamon&#x27;s recruitment, the head script&#x27;s spare bytes (checked sound)
+and the boss technique proposals; HANDOVER.md records what is left.</p></details></li></ul></section><section class="day"><h2><time>2026-11-30</time></h2><ul class="log"><li><span class="sha">84200cf</span> <strong>Add the Digi-Guild (work in progress) with a handover note</strong><details><summary>Details</summary><p>Panjyamon&#x27;s quest guild in File City C: hunting contracts, recruit and boss
+quests, Digi-Mastery, the board, and the save line. Phase 2 so far: four
+recruit quests disabled, Hunter rolls once per defeated enemy, claims refuse
+rather than lose prizes, development settings kept out of the save, and
+Panjyamon&#x27;s Gear Savanna recruitment event (built, not yet tested in game).
+Battle stats and boss techniques are proposals awaiting approval.
+See docs/task-master/HANDOVER.md for what is left.</p></details></li><li><span class="sha">562000b</span> <strong>Document the Task Master quest design and the zone expansion plan</strong><details><summary>Details</summary><p>Add the user&#x27;s 178-row quest sheet as quests.csv. DESIGN.md records what
+is decided, the open issues, the kill quotas, wild spots per zone, what
+spawn overrides can do and which species a replacement can use.</p></details></li><li><span class="sha">20648c4</span> <strong>List the 49 recruitable Digimon with their IDs and levels</strong></li><li><span class="sha">8e1a18e</span> <strong>List every spot of the recruitable Digimon in the Task Master catalog</strong></li><li><span class="sha">1b12cb5</span> <strong>Add each wild Digimon&#x27;s spawn time to the Task Master catalog</strong><details><summary>Details</summary><p>The map scripts read the clock and fill some slots only by day (7:00 to
+18:59) or only at night; the catalog follows the hour through them.</p></details></li><li><span class="sha">e389cca</span> <strong>Narrow the Task Master CSVs to wild Digimon and their items</strong><details><summary>Details</summary><p>digimons.csv and items.csv leave out recruitable species, chests, File City
+and its buildings, the Green Gym, Back Dimension and Mt. Infinity: 383
+Digimon that fight, 241 ground item spots and 190 battle drops.
+catalog.json still holds everything for the catalog page.</p></details></li><li><span class="sha">bb0a5da</span> <strong>Drop LibreOffice lock files committed with the Task Master CSVs</strong></li><li><span class="sha">0a48f0b</span> <strong>Refine the Task Master CSVs: digimons.csv of the Digimon that fight</strong><details><summary>Details</summary><p>digimons.csv (was spawns.csv) lists only Digimon that fight, leaving out
+File City and its buildings, the Green Gym and Agumon: 475 of them.
+items.csv keeps the game&#x27;s own ground items, chests and battle drops; the
+port&#x27;s essence drops stay in catalog.json for the catalog page.</p></details></li><li><span class="sha">5a2ed45</span> <strong>Add the Task Master field catalog: map Digimon, ground items and drops</strong><details><summary>Details</summary><p>tools/task_catalog.py reads the disc and writes docs/task-master: every map
+Digimon with its stage, elements, type, stats and whether it fights; every
+ground item and chest the map scripts place, with the chance of the 0-99
+roll that places it; and each species&#x27; battle drop and the port&#x27;s essence
+drops, per map. For planning Panjyamon&#x27;s quest line in File City C.</p></details></li></ul></section><section class="day"><h2><time>2026-11-29</time></h2><ul class="log"><li><span class="sha">2ff1540</span> <strong>Improve HUD, native world events and lifespan augmentation</strong></li></ul></section><section class="day"><h2><time>2026-11-28</time></h2><ul class="log"><li><span class="sha">9fe1b43</span> <strong>Add medal tracking, expanded item bank and evolution comparisons</strong><details><summary>Details</summary><p>Show current evolution values beside requirements, enable five-second HP and MP regeneration in the field and battles, and persist 999-count bank stock. Add isolated supply demo fixtures and progression regression coverage.</p></details></li><li><span class="sha">77252b5</span> <strong>Isolate custom recruit identities and improve Andromon dialogue</strong></li><li><span class="sha">c904944</span> <strong>Fix bomb icon flicker and restore the stun countdown</strong></li><li><span class="sha">b026b0a</span> <strong>Fix crafted bomb item isolation and shared cooldown</strong><details><summary>Details</summary><p>Preserve native items and migrate legacy bomb pouch entries. Unify Magma and Explosive, use fixed bomb damage and active-battle effect timers, and add cooldown inventory feedback.</p><p>Include validated Andromon Restore and Shock Bomb recovery interaction, original impact effects, collector-compatible 25 percent elemental drops, regression tools and handover evidence.</p></details></li></ul></section><section class="day"><h2><time>2026-11-27</time></h2><ul class="log"><li><span class="sha">29a60ba</span> <strong>Make evolution level gates optional and keep player confirmation</strong><details><summary>Details</summary><p>Use original DW1 evolution conditions by default in Digidestined mode, expose optional level gates in Settings, and require Chart confirmation. Validate native scoring, progression, and five copied-save gameplay scenarios.</p></details></li><li><span class="sha">f8987f8</span> <strong>Add essence collectors and correct recruitment presentation</strong><details><summary>Details</summary><p>Add the MSAA Settings toggle, separate collector ownership and Player equipment slots, native recruitment flags and fanfares, and get-up/dialogue/departure sequencing for Ogremon and Andromon. Pin the Meteormon clearing cave exterior against regular texture imports.</p><p>Validation: native candidate builds; 833 progression checks plus essence cases; copied-save recruitment, pose-order and migration checks; Ogremon regression; 384 transparency cases per MSAA mode; cave exterior import comparison. Preserve installers and detailed evidence locally, with locations in HANDOVER.md.</p></details></li></ul></section><section class="day"><h2><time>2026-11-26</time></h2><ul class="log"><li><span class="sha">eaad6c6</span> <strong>Add custom zones, recruit quests, and File City shops</strong></li><li><span class="sha">bcecc24</span> <strong>Add Feral and Guardian Glitch world events</strong></li><li><span class="sha">833be5b</span> <strong>Ramp AUG point awards across tamer levels</strong></li><li><span class="sha">4cb38ad</span> <strong>Award six partner status points per level</strong></li><li><span class="sha">132ddf6</span> <strong>Scale Essence rewards and rebalance augmentation costs</strong><details><summary>Details</summary><p>Include the lifespan heart display and SP reload fixes already applied to the local game.</p></details></li></ul></section><section class="day"><h2><time>2026-11-25</time></h2><ul class="log"><li><span class="sha">2935381</span> <strong>Show remaining lifespan and raise bag stack limit to 999</strong></li><li><span class="sha">6503050</span> <strong>Correct the thread-count comment [skip ci]</strong></li><li><span class="sha">fb8f729</span> <strong>Use at most four renderer threads by default</strong><details><summary>Details</summary><p>With the presentation&#x27;s rows shared out too, eight threads were no faster than
+four in File City on an i7-8750H and used 2.2 threads of CPU instead of 1.6.</p></details></li><li><span class="sha">5731b9e</span> <strong>Share the presentation&#x27;s row work between the worker threads</strong><details><summary>Details</summary><p>Scaling the picture to 1080p, the overlays&#x27; copy and write-back, and combining
+the GPU characters. The same per-pixel code, split by rows.</p></details></li><li><span class="sha">6d1a3f9</span> <strong>Leave camera presentation off unless DD_LIVE_GPU_CAMERA=1</strong><details><summary>Details</summary><p>On a laptop i7-8750H it took File City to about 70% speed; without it the city
+runs at 98-99%, still at 4x.</p></details></li><li><span class="sha">31b3146</span> <strong>Rest the Settings tabs on their line</strong></li><li><span class="sha">2f67204</span> <strong>Tidy the Settings tabs and the installer&#x27;s first look</strong></li><li><span class="sha">af4b399</span> <strong>Scale the installer to the screen and put Settings on three tabs</strong><details><summary>Details</summary><p>The installer&#x27;s layout ignored the display scale, so its text was cut off.
+Settings was taller than many screens, with Save out of reach. Both now fit
+the screen, Tab moves between controls, and the installer&#x27;s choices are locked
+while it installs.</p></details></li><li><span class="sha">f88df5a</span> <strong>Draw the GPU characters without MSAA</strong><details><summary>Details</summary><p>One sample a pixel instead of four: 4x was too heavy. The resolve pass stays,
+to clear the background seeded under semitransparent polygons. The GitHub build
+runs the renderer&#x27;s blend test on software D3D11.</p></details></li><li><span class="sha">b6af36e</span> <strong>Launch from the installer with --gpu-characters, like the shortcut</strong></li><li><span class="sha">7966083</span> <strong>Quote the pip line in the installer workflow</strong></li><li><span class="sha">e5fcb34</span> <strong>Build the installer on GitHub Actions</strong></li></ul></section><section class="day"><h2><time>2026-11-24</time></h2><ul class="log"><li><span class="sha">1d932ac</span> <strong>Frame the digital clock like the dial, and move the Aug. tab to the Player menu</strong><details><summary>Details</summary><p>- The digital time sat about 6 console pixels right of the analog clock&#x27;s
+  centre. It is now centred under the dial (CLOCK_OFFSET_X + 184, the hand&#x27;s
+  pivot) on a plaque in the rim&#x27;s own colours, measured from it: navy
+  outline, silver, grey, navy, with a dark navy panel. It slides with the
+  clock.
+- The augments&#x27; read-only tab moves from the Digimon screen to the Player
+  menu, as a fifth tab, Aug., after Card (the tamer owns the augments):
+  Right from Card, Left back, Triangle closes the menu. chart.c&#x27;s tick asks
+  augment.c first.</p><p>Checked in game: the plaque under the dial, and the Player menu&#x27;s tabs with
+the Aug. view.</p></details></li><li><span class="sha">857bbac</span> <strong>Keep File City C&#x27;s map files in the repository and install them</strong><details><summary>Details</summary><p>Installed copies had no File City C map files (they were only built into
+build\mods from the user&#x27;s disc), so walking from File City to the Green
+Gym loaded garbage and the game closed. File City C is the user&#x27;s own
+creation, so its built files now live in zones/file-city-c/ with the
+design. zones/user-maps.txt lists each added map&#x27;s files and where they
+go: build.py places them in build\, and the installer carries them as
+resources that setup writes beside dw1.exe. tools/file_city_c.py also
+writes the repository&#x27;s copy when it rebuilds them.</p><p>Checked: a test install wrote mods\MAP\MAP16\TWNC01.MAP/.TFS and
+hd\239-TWNC01.png identical to the repository&#x27;s, and the installed game
+loaded File City C (6 x 5 tiles, Andromon and Ogremon).</p></details></li><li><span class="sha">4e92a69</span> <strong>Add hostile spawn Workbench with location, species and hour editing</strong></li><li><span class="sha">f92d0b0</span> <strong>Fix the scrolling wiggle, batch GPU readbacks, keep fights&#x27; start and end sharp</strong><details><summary>Details</summary><p>Stutter and wiggle seen on both machines, measured on CachyOS (Wine):</p><p>- Digimon wiggle while scrolling: in-between poses were moved back by the
+  camera in-between&#x27;s shift, but they already sit in the on-screen frame&#x27;s
+  world, which the camera in-between moves whole. Characters slid back on
+  in-betweens and jumped forward each game frame; off the ground line by
+  6.6 px on average before, 0.04-0.2 px after.
+- Clock wiggle: clock.c registers its own renderGameClock, which skipped the
+  wrapper marking it fixed HUD, and the clock&#x27;s call to renderStatusBars
+  restarted its range. addObject now hands it the wrapper and the markers
+  nest: the clock stays at 0 px while the map scrolls.
+- GPU readbacks: every actor&#x27;s draw waited for the GPU at once (15 waits a
+  game frame in Jijimon&#x27;s house). Draws now copy into a staging atlas read
+  once before the picture is composed, and VRAM uploads only on change.
+  Same GPU work and order; captured pictures identical. House p50/p95
+  49/117 -&gt; 26/74 ms, battle 33/57 -&gt; 24/43 ms.
+- Overlay: a column table and a per-row compare make it 6.2 -&gt; 1.6 ms a
+  picture, byte-identical.
+- Fights&#x27; start and end (GAME_STATE 3 and 2) now use the GPU characters
+  too, instead of the software picture.</p><p>DW1_PROFILE logs each picture step; DD_LIVE_GPU_TRACE&#x27;s live-native.csv
+logs each draw&#x27;s vertex mean. Details in HANDOVER.md.</p></details></li></ul></section><section class="day"><h2><time>2026-11-23</time></h2><ul class="log"><li><span class="sha">8c5e977</span> <strong>Every bomb an icon of its own</strong><details><summary>Details</summary><p>- The Magma Bomb keeps its lava rock; the other eight are one round bomb with a lit fuse, each in a palette of its own (VRAM 304,488-495, beside the item sheet&#x27;s palettes), drawn through setItemTexture. Before, six reused the Napalm, Poison or Magma icon in another palette.
+- The HD icon pack no longer draws the Giga Hand, Noble Mane and Metalbanana pictures over the Poison, Napalm and Magma Bombs.
+- The palettes are put back if anything loads over them (logged once).</p></details></li><li><span class="sha">2a31d29</span> <strong>Player &gt; Player shows the tamer&#x27;s LV, NEXT and AUG beside the name</strong><details><summary>Details</summary><p>In the game&#x27;s inset boxes and digits, with small labels in the yellow and black of the game&#x27;s own (Name, Level). NEXT holds five digits (99999 shown past that, only near level 98).</p></details></li><li><span class="sha">a9e59a8</span> <strong>Augments: Arms&#x27; Block chance, and later tiers shown as ??? until reached</strong><details><summary>Details</summary><p>- Arms&#x27; Block and Both are buyable: each enemy hit on the partner is blocked (the game&#x27;s own block) at the Block tiers&#x27; chance, T1 5% to T4 20%, Both half, tiers adding up; rolled with the port&#x27;s own random numbers.
+- Andromon&#x27;s screen shows T1 always; a later tier&#x27;s values, description and cost show ??? until the tier before it is installed, the Ultimate until a T4 is.
+- tools/test_player_progression.c: Block now buyable; stand-ins for the station&#x27;s new functions. 733 checks pass.</p></details></li><li><span class="sha">a4b5899</span> <strong>Ogremon&#x27;s workshop runs as the game&#x27;s shops; File City C&#x27;s Digimon watch and face the tamer</strong><details><summary>Details</summary><p>- Ogremon&#x27;s workshop uses the game&#x27;s own shop pieces: his lines in the dialogue box, the Bits box, a Buy / Craft / Leave selection, the game&#x27;s item list and amount box. Buy sells Gunpowder at 500 Bits; Craft makes bombs from the ingredients (the amount box held to what they allow) and takes them.
+- Andromon and Ogremon watch the tamer as the game&#x27;s NPCs do (follow mode 2, tracking range 600). Talking turns both to face each other (tickLookAtEntity) before the first line; a turn cut short no longer leaves a stale target (fixes.c port_look_at_forget).
+- Station lines: one helper for a line, several lines or a selection in the game&#x27;s box (station.c port_station_line).</p></details></li><li><span class="sha">a0dfebb</span> <strong>Add the tamer&#x27;s level, Player EXP and AUG Points, and Fortune augments</strong><details><summary>Details</summary><p>Work of the player-progression session (see docs/PLAYER-PROGRESSION.md):
+- Player level 1-99, EXP to the next level ceil(10 * 1.1^(level - 1)) in
+  integer arithmetic; AUG Points per level (150 by level 99).
+- Andromon&#x27;s augments cost AUG Points (2/4/6/8, Ultimate 10) as well as
+  Essence and Bits; a fifth part, Fortune (Player EXP / Bits).
+- Auto Revive and Guaranteed Block Ultimates built; Fortune&#x27;s stacking rule
+  configurable (player.h).
+- One grant function for Player EXP; won fights grant it.
+- tools/test_player_progression.py checks the curve, points and purchases.</p></details></li><li><span class="sha">fae3a2f</span> <strong>Evolve from the game&#x27;s Player &gt; Chart only: no Chart icon in the triangle menu</strong><details><summary>Details</summary><p>The Chart shortcut opened the same game tab; it is gone, and Dex and Bank
+move left to fill the row. Player &gt; Chart keeps evolving and Square for the
+requirements (chart.c attaches whenever the Player screen opens).</p></details></li><li><span class="sha">d12c3ca</span> <strong>Andromon and Ogremon greet, say goodbye and face the tamer</strong><details><summary>Details</summary><p>- Talking to Andromon: &quot;How can I be of assistance?&quot; or &quot;How can I be of
+  service?&quot;, then his augment screen; leaving: &quot;Glad I can help.&quot;
+- Talking to Ogremon: &quot;Let&#x27;s blow something up!&quot; or &quot;What should we blow
+  up next?&quot;, then his workshop; leaving: &quot;Put it to good use.&quot;
+- The lines are in the game&#x27;s own dialogue box and letters, opened from the
+  speaker with its name (setupDialogueBox, showTextboxReady from our text,
+  tickTextboxHandling while no script runs), closed with Cross.
+- While a station is open its Digimon turns to the tamer (the game&#x27;s
+  tickLookAtEntity), and turns back to its own facing once it closes.</p></details></li><li><span class="sha">deec468</span> <strong>File City C: reach it from the first File City, and place Andromon and Ogremon as designed</strong><details><summary>Details</summary><p>- Map 204 (TWNA01), File City at the game&#x27;s start, now counts as File City:
+  its gym road leads to File City C, and the gym&#x27;s door back stops there.
+  Before, only the later stages (168-179) did, so early saves never saw it.
+- File City C&#x27;s east road goes back to the city map and spawn last come
+  from, not always getFileCityTopMap&#x27;s stage.
+- Andromon and Ogremon stand where the user&#x27;s design (TWNC001.zip) puts
+  them: plan tiles 76,42 and 23,42, on the grass beside each side path&#x27;s
+  top, turned in toward it; close enough to bump into from the path.</p></details></li><li><span class="sha">5ffcba9</span> <strong>Speed up house and scrolling frames, animate the Status preview, show evolution requirements</strong><details><summary>Details</summary><p>Work from the 2026-11-23 session (see HANDOVER-CLAUDE-2026-11-23.md), committed
+as it was installed (build/today-release-cand-01):</p><p>- Ordered HD triangle row batches, exact foreground cache, faster native
+  composition, and camera presentation history for smoother scrolling
+  (Jijimon&#x27;s house: about 45 -&gt; 59 FPS; pacing still uneven).
+- Triangle &gt; Digimon &gt; Status plays the partner&#x27;s own idle animation (clip 0)
+  through a private copy of the original animation interpreter.
+- Chart: Square opens a read-only view of each form&#x27;s original evolution
+  requirements, met in green and unmet in red.
+- New checks: check_hd_row_batch.py, check_today_camera.py, check_today_ui.py,
+  test_evolution_requirements.py.</p></details></li></ul></section></div>
+
+</main>
+<footer class="foot">
+  <p>An unofficial fan project, not affiliated with or endorsed by Bandai Namco. Digimon is their trademark.
+  The game's files are not included: it runs from your own copy of the disc.</p>
+  <p class="dim">Built 2026-12-12 18:17 UTC from the project repository.</p>
+</footer>
+<script src="assets/site.js"></script>
+<script>DW.changeFilter();</script>
+</body>
+</html>
